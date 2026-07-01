@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-void: #0d0618;
+  --color-dungeon: #1a0a2e;
+  --color-stone: #2d1b4e;
+  --color-shadow: #3d2660;
+  --color-mist: #6b46a0;
+  --color-gold: #f5c842;
+  --color-gold-dim: #b8941e;
+  --color-ember: #ff6b35;
+  --color-hp: #e84855;
+  --color-hp-dim: #8b2530;
+  --color-xp: #4ade80;
+  --color-xp-dim: #166534;
+  --color-ice: #7dd3fc;
+  --color-parchment: #f5e6c8;
+  --color-parchment-dim: #c4b59a;
+
+  --font-rpg: 'Press Start 2P', monospace;
+  --font-body: 'Inter', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--color-void);
+  color: var(--color-parchment);
+  font-family: var(--font-body);
+  margin: 0;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100%;
+  min-height: 100dvh;
+}
+
+.font-rpg {
+  font-family: var(--font-rpg);
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.04) 2px,
+    rgba(0, 0, 0, 0.04) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+
+@keyframes hit-flash {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+@keyframes float-up {
+  0% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-40px); }
+}
+
+@keyframes pulse-gold {
+  0%, 100% { box-shadow: 0 0 8px var(--color-gold); }
+  50% { box-shadow: 0 0 20px var(--color-gold), 0 0 40px var(--color-gold-dim); }
+}
+
+@keyframes slide-in-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-shake { animation: shake 0.4s ease; }
+.animate-hit { animation: hit-flash 0.3s ease 2; }
+.animate-float-up { animation: float-up 0.8s ease forwards; }
+.animate-pulse-gold { animation: pulse-gold 2s ease infinite; }
+.animate-slide-in { animation: slide-in-up 0.3s ease forwards; }
